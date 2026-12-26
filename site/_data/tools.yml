@@ -2,6 +2,7 @@
 #   image: path of the original in media/ without extension (optional)
 #   links: any pages, on this site or elsewhere, with any label. At least one.
 #          The first one is also where the title and image lead.
+#          /<name>/ leads to the GitHub Pages of the repository <name>.
 #
 # A tool doesn't need a repository or a blog post. This is enough:
 #   - title: My tool
@@ -41,7 +42,7 @@
   image: Smartclip/title_image
   tags: [Desktop app, Electron]
   links:
-    - { label: Website, url: "https://muelphil.github.io/smartclip/" }
+    - { label: Website, url: /smartclip/ }
     - { label: Download, url: "https://github.com/muelphil/smartclip/releases" }
     - { label: Blog post, url: /2024/04/17/Smartclip.html }
 
@@ -49,17 +50,17 @@
   description: Organize, import and summarize scientific papers in Obsidian, where each paper is a regular note.
   tags: [Obsidian plugin, Research]
   links:
-    - { label: Documentation, url: "https://muelphil.github.io/obsidian-paper-manager/" }
+    - { label: Documentation, url: /obsidian-paper-manager/ }
     - { label: GitHub, url: "https://github.com/muelphil/obsidian-paper-manager" }
 
-- title: Slides++
+- title: Markdown Slides Unleashed
   description: Write presentations in Markdown in Obsidian and see them next to your note, with themes, citations, diagrams, and export to HTML and PDF.
-  image: tools/slides-plus
+  image: tools/markdown-slides-unleashed
   tags: [Obsidian plugin, Presentations]
   links:
-    - { label: Documentation, url: "https://muelphil.github.io/obsidian-slides-plus/" }
-    - { label: Example deck, url: "https://muelphil.github.io/obsidian-slides-plus/tour/" }
-    - { label: GitHub, url: "https://github.com/muelphil/obsidian-slides-plus" }
+    - { label: Documentation, url: /markdown-slides-unleashed/ }
+    - { label: Example deck, url: /markdown-slides-unleashed/tour/ }
+    - { label: GitHub, url: "https://github.com/muelphil/markdown-slides-unleashed" }
 
 - title: LinkedIn Saved Posts Scraper
   description: Export your saved LinkedIn posts as Markdown files for Obsidian, with images and optional AI-generated titles, summaries and tags.

@@ -1,7 +1,6 @@
 # Build output
 /site/_site/
 /cv/build/
-/.cache/
 .jekyll-cache/
 .sass-cache/
 .jekyll-metadata

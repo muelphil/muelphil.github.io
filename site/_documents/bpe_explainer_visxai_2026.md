@@ -14,5 +14,4 @@ The tool is accompanied by a blog post that introduces the background concepts n
 ## Links
 
 - [Open the explainer](https://philipmueller.dev/bpe-explainer/)
-- [GitHub mirror](https://muelphil.github.io/bpe-explainer/)
 - [IEEE VIS 2026 conference listing](https://ieeevis.org/year/2026/program/content/c86ca868-547d-469d-bd6f-ece2542a6a28/)

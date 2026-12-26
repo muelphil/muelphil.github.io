@@ -4,8 +4,6 @@ on:
   push:
     branches: [master]
     paths-ignore: ["media/**", "notes/**", "cv/**", "*.md"]
-  schedule:
-    - cron: "17 4 * * *" # picks up new versions of the apps
   workflow_dispatch:
 
 permissions:
@@ -27,15 +25,11 @@ jobs:
           ruby-version: "3.2"
           bundler-cache: true
           working-directory: site
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
       - name: Build the site
-        run: npm run build
+        working-directory: site
+        run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
-      - name: Build and add the apps
-        run: npm run apps
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/_site

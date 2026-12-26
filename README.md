@@ -1,6 +1,6 @@
 # philipmueller.dev
 
-My personal website: a [Jekyll](https://jekyllrb.com) site, a few standalone web apps, and my CV as a PDF.
+My personal website: a [Jekyll](https://jekyllrb.com) site and my CV as a PDF.
 
 | Folder | Content |
 | --- | --- |
@@ -13,7 +13,6 @@ My personal website: a [Jekyll](https://jekyllrb.com) site, a few standalone web
 | `site/_sass/` | Styles: `base/`, `components/`, `pages/`, imported in `site/assets/css/main.scss` |
 | `site/_plugins/` | Image filters, and the `/blog/<Tag>/` pages |
 | `media/` | Original images and videos. Not published |
-| `apps/` | `apps.json` lists the web apps that are served next to the site |
 | `cv/` | Private details for the CV, and the generated PDF. Both are ignored by git |
 | `notes/` | To-dos, ideas and unfinished texts. Not published |
 
@@ -28,7 +27,6 @@ You need Ruby 3.2 with Bundler and Node 22.12 or newer. Run `bundle install` in 
 | `npm run media -- --check` | Lists what needs converting, and served files without an original |
 | `npm run cv` | Writes `cv/build/cv.pdf`. Needs Chrome or Edge |
 | `npm run build` | Builds the site into `site/_site/` |
-| `npm run apps` | Builds the web apps and adds them to `site/_site/`. Run it after `build`, which removes them again |
 
 ## Write a post
 
@@ -48,17 +46,18 @@ The CV and the About page use the same `site/_data/about.yml`. The phone number 
 
 ## Add a web app
 
-Add an entry to `apps/apps.json`. The app is served at `/<name>/`, so its build must use that as its base path.
+This repository is called `muelphil.github.io` and has the domain `philipmueller.dev`. So GitHub serves the Pages of
+every other repository at `philipmueller.dev/<repository>/`, and redirects `muelphil.github.io/<repository>/` there.
 
-- `repo`, `ref`, `build`, `output`: the app is cloned and built when the site is deployed.
-- `prebuilt`: a finished build in `apps/` is copied. This is for apps without a public repository.
-- `aliases`: further paths that serve the same app.
-- `mustContain`: the deploy fails if this commit is missing from `ref`. This keeps an older version from going online.
+1. In the repository of the app, turn on GitHub Pages. Its build must use `/<repository>/` as its base path.
+2. To show it on the Tools page, add it to `site/_data/tools.yml`.
 
-To show it on the Tools page, add it to `site/_data/tools.yml`.
+A page of this site must not have the name of such a repository. The page would not be shown.
+
+Before giving up the domain, remove it in the Pages settings of this repository. Then everything is at
+`muelphil.github.io` again. Otherwise, those addresses keep leading to the old domain.
 
 ## Deployment
 
-Pushing to `master` runs `.github/workflows/deploy.yml`, which builds the site and the apps and publishes them on
-GitHub Pages. It also runs every night, to pick up new versions of the apps, and can be started by hand on the Actions
-tab. In the repository settings, Pages must use **GitHub Actions** as its source.
+Pushing to `master` runs `.github/workflows/deploy.yml`, which builds the site and publishes it on GitHub Pages. It can
+also be started by hand on the Actions tab. In the repository settings, Pages must use **GitHub Actions** as its source.
