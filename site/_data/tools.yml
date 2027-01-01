@@ -48,6 +48,7 @@
 
 - title: Paper Manager++
   description: Organize, import and summarize scientific papers in Obsidian, where each paper is a regular note.
+  image: tools/paper-manager
   tags: [Obsidian plugin, Research]
   links:
     - { label: Documentation, url: /obsidian-paper-manager/ }
